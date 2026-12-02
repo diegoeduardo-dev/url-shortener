@@ -18,16 +18,31 @@ Example: yourdomain.com/abcdef
 #### Generate a shortened URL
 
 ```bash
-  POST /shortenUrl?url=
+  POST /shortenUrl
 ```
 
-| Parameter | Type     | Description                                |
-|:----------|:---------|:-------------------------------------------|
-| `url`     | `string` | **Required**. The URL you want to shorten  |
+| Body  | Type     | Description                                |
+|:------|:---------|:-------------------------------------------|
+| `url` | `string` | **Required**. The URL you want to shorten  |
 
-Shortens the desired URL.
+Shortens the desired URL. Send the `url` as JSON in the request body.
 
-Example: yourdomain.com/shortenUrl?url=YOURDOMAIN.COM
+Example:
+
+```bash
+curl -X POST yourdomain.com/shortenUrl \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://google.com"}'
+```
+
+Response:
+
+```json
+{
+  "shortUrl": "abcdef",
+  "link": "yourdomain.com/abcdef"
+}
+```
 
 
 
@@ -36,8 +51,21 @@ Example: yourdomain.com/shortenUrl?url=YOURDOMAIN.COM
 
 To run this project, you need to add the following environment variables to your .env file:
 
+`PORT`
 `MongoConnectionURI`
 `MongoDatabaseName`
 `MongoCollection`
+
+## Running with Docker
+
+```bash
+docker compose up --build
+```
+
+The API will be available at `http://localhost:3000`. To stop it:
+
+```bash
+docker compose down
+```
 
 
