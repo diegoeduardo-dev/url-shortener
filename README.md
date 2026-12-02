@@ -56,4 +56,16 @@ To run this project, you need to add the following environment variables to your
 `MongoDatabaseName`
 `MongoCollection`
 
+## Running with Docker
+
+```bash
+docker compose up --build
+```
+
+The API will be available at `http://localhost:3000`. To stop it:
+
+```bash
+docker compose down
+```
+
 
