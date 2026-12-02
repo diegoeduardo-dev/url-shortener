@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MongoConnectionURI: mongodb://mongo:27017
+      MongoDatabaseName: urlshortener
+      MongoCollection: url
+    depends_on:
+      - mongo
+    restart: on-failure
+
+  mongo:
+    image: docker.io/library/mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
