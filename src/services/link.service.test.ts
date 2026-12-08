@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import * as linkRepository from "../repositories/link.repository";
 import * as linkService from "./link.service";
-import { InvalidUrlError, LinkExpiredError, LinkNotFoundError } from "../errors/link.errors";
+import {InvalidUrlError, LinkCodeGenerationError, LinkExpiredError, LinkNotFoundError} from "../errors/link.errors";
 import type { ILink } from "../types/ILink";
 
 const SEVEN_DAYS_MS: number = 7 * 24 * 60 * 60 * 1000;
@@ -74,7 +74,7 @@ describe("link.service", (): void => {
         it("throws after 5 failed attempts", async (): Promise<void> => {
             vi.mocked(linkRepository.insert).mockResolvedValue(false);
 
-            await expect(linkService.create("https://google.com")).rejects.toThrow();
+            await expect(linkService.create("https://google.com")).rejects.toThrow(LinkCodeGenerationError);
             expect(linkRepository.insert).toHaveBeenCalledTimes(5);
         });
     });

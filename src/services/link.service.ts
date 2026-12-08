@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { ILink } from "../types/ILink";
 import * as linkRepository from "../repositories/link.repository";
-import { InvalidUrlError, LinkExpiredError, LinkNotFoundError} from "../errors/link.errors";
+import { InvalidUrlError, LinkCodeGenerationError, LinkExpiredError, LinkNotFoundError } from "../errors/link.errors";
 
 const ALPHABET: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 const DEFAULT_CODE_LENGTH: number = 8;
@@ -27,7 +27,7 @@ export async function create(rawUrl: string, ttlMs: number = DEFAULT_TTL_MS): Pr
         }
     }
 
-    throw new Error('Could not generate a shortened link after multiple attempts.');
+    throw new LinkCodeGenerationError('Could not generate a shortened link after multiple attempts.');
 }
 
 export async function resolve(shortUrl: string): Promise<string> {
