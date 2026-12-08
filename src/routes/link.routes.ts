@@ -10,7 +10,7 @@ router.get("/:shortUrl", async (req: Request, res: Response): Promise<void> => {
 
 
 router.post("/shortenUrl", async (req: Request, res: Response): Promise<void> => {
-    const { url } = req.body;
+    const { url } = req.body ?? {};
 
     if (typeof url !== "string") {
         res.status(400).json({ error: '"url" is required.' });
