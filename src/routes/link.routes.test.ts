@@ -12,6 +12,24 @@ describe("link routes", (): void => {
     });
 
     describe("POST /shortenUrl", (): void => {
+        it("returns 400 when the body is missing", async (): Promise<void> => {
+            const res: Response = await request(app).post("/shortenUrl");
+
+            expect(res.status).toBe(400);
+            expect(linkService.create).not.toHaveBeenCalled();
+        });
+
+        it("returns 400 when the JSON is malformed", async (): Promise<void> => {
+            const res: Response = await request(app)
+                .post("/shortenUrl")
+                .set("Content-Type", "application/json")
+                .send("{broken");
+
+            expect(res.status).toBe(400);
+            expect(res.text).toBe("Invalid JSON body.");
+            expect(linkService.create).not.toHaveBeenCalled();
+        });
+
         it("returns 201 with the short URL", async (): Promise<void> => {
             vi.mocked(linkService.create).mockResolvedValue("abc12345");
 
